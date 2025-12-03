@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  name          String
+  email         String         @unique
+  password      String
+  role          String         @default("patient")
+  appointments  Appointment[]
+}
+
+model Doctor {
+  id             Int            @id @default(autoincrement())
+  name           String
+  specialization String
+  experience     Int
+  appointments   Appointment[]
+}
+
+model Appointment {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  doctorId  Int
+  date      DateTime
+  status    String   @default("booked")
+
+  user      User     @relation(fields: [userId], references: [id])
+  doctor    Doctor   @relation(fields: [doctorId], references: [id])
+}
